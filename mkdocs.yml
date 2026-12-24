@@ -1,0 +1,53 @@
+site_url: https://kostyamops.github.io/ITMO_ICT_WebDevelopment_2026-2027/
+site_name: Веб-программирование - Лабораторные работы
+site_description: Отчеты по лабораторным работам по дисциплине «Веб-программирование» ИТМО
+site_author: Грицкевич Константин Олегович
+
+theme:
+  name: material
+  language: ru
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Переключить на темную тему
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Переключить на светлую тему
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - content.code.annotate
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - attr_list
+  - def_list
+
+nav:
+  - Главная: index.md
+  - ЛР1:
+      - Отчет по ЛР1: lr1/report.md
+  - ЛР2:
+      - Отчет по ЛР2: lr2/report.md
+  - ЛР3:
+      - Отчет по ЛР3: lr3/report.md
+  - ЛР4:
+      - Отчет по ЛР4: lr4/report.md
