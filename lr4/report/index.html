@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -53,7 +53,7 @@
       
     
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -754,7 +754,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Как сохраняется приём
+        Структура клиента
       
     </span>
   </a>
@@ -765,7 +765,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Вход и профиль
+        Как сохраняется приём
       
     </span>
   </a>
@@ -776,7 +776,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Работа с карточками
+        Вход и профиль
       
     </span>
   </a>
@@ -787,7 +787,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Приёмы и оплаты
+        Работа с карточками
       
     </span>
   </a>
@@ -796,6 +796,17 @@
       
         <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Приёмы и оплаты
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         Аналитика
@@ -851,7 +862,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Как сохраняется приём
+        Структура клиента
       
     </span>
   </a>
@@ -862,7 +873,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Вход и профиль
+        Как сохраняется приём
       
     </span>
   </a>
@@ -873,7 +884,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Работа с карточками
+        Вход и профиль
       
     </span>
   </a>
@@ -884,7 +895,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Приёмы и оплаты
+        Работа с карточками
       
     </span>
   </a>
@@ -893,6 +904,17 @@
       
         <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Приёмы и оплаты
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         Аналитика
@@ -921,47 +943,70 @@
 
 <h1 id="4">ЛР4. Рабочее место клиники</h1>
 <p>Грицкевич Константин Олегович, K3341, вариант 10. <a href="https://rendex85.github.io/ITMO_ICT_WebDevelopment_Docs/lab4/assignment/">Задание</a></p>
-<p>Клиент использует Vue 3, Vuetify и Vite. В src/clinic.js описаны поля форм, связи справочников и запросы к <a href="../../lr3/report/">API ЛР3</a>. После входа сотрудника клиент загружает журнал и список врачей для фильтра. Остальные списки запрашиваются при открытии нужного раздела или формы. Каждый список приходит одним массивом. Поиск и фильтрация журнала выполняются в браузере. Для истории конкретного пациента используется запрос <code>GET /api/appointments/?patient=1</code> с его идентификатором. После сохранения обновляется только изменённый раздел. Это решение рассчитано на учебный объём данных. Django разрешает CORS для localhost и 127.0.0.1 на порту 5173.</p>
-<h2 id="_1">Как сохраняется приём</h2>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Форма в App.vue + строки услуг из VisitServices.vue
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    → clinic.js → fetch с токеном и JSON
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    → POST /api/appointments/ → AppointmentViewSet
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    → VisitSerializer → Django ORM → PostgreSQL
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    ← 201 и карточка с итогом либо 400 и описание ошибки
-</span></code></pre></div>
+<p>Сотрудник клиники может найти пациента, оформить приём, принять оплату и посмотреть доход за период. Интерфейс написан на Vue 3 и Vuetify, для сборки используется Vite. Данные поступают из <a href="../../lr3/report/">API ЛР3</a>.</p>
+<h2 id="_1">Структура клиента</h2>
+<p>В <code>src/main.js</code> подключается Vuetify. Корневой компонент <code>App.vue</code> восстанавливает сеанс и показывает форму входа или рабочее место сотрудника.</p>
 <table>
 <thead>
 <tr>
-<th>Файл</th>
-<th>Задача</th>
+<th>Файлы в <code>src/</code></th>
+<th>За что отвечают</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>main.js</td>
-<td>Создаёт приложение Vue и подключает Vuetify</td>
+<td><code>views/LoginView.vue</code>, <code>views/ProfileView.vue</code></td>
+<td>Вход, регистрация, изменение контактов и пароля</td>
 </tr>
 <tr>
-<td>App.vue</td>
-<td>Управляет входом, разделами и формами. После успешной записи перечитывает список, при ошибке показывает сообщение</td>
+<td><code>views/ClinicWorkspace.vue</code></td>
+<td>Меню, выбор раздела и открытие карточек</td>
 </tr>
 <tr>
-<td>clinic.js</td>
-<td>Описывает поля, добавляет токен к запросам и разбирает ответы</td>
+<td><code>components/RecordsTable.vue</code></td>
+<td>Таблица записей, поиск и фильтры журнала</td>
 </tr>
 <tr>
-<td>VisitServices.vue</td>
-<td>Показывает услуги, количество и предварительную стоимость</td>
+<td><code>components/RecordDialog.vue</code>, <code>components/VisitServices.vue</code></td>
+<td>Поля карточки, список услуг и предварительная стоимость</td>
 </tr>
 <tr>
-<td>Analytics.vue</td>
-<td>Собирает параметры выбранного отчёта и выводит результат</td>
+<td><code>components/Analytics.vue</code></td>
+<td>Параметры выборок и отчёт за период</td>
+</tr>
+<tr>
+<td><code>composables/useRecords.js</code></td>
+<td>Загрузка списков и подстановка имён и названий по идентификаторам</td>
+</tr>
+<tr>
+<td><code>composables/useEditor.js</code></td>
+<td>Подготовка черновика, сохранение, удаление и оплата</td>
+</tr>
+<tr>
+<td><code>composables/useFeedback.js</code></td>
+<td>Индикатор загрузки, уведомления и сообщения об ошибках</td>
+</tr>
+<tr>
+<td><code>config.js</code>, <code>format.js</code></td>
+<td>Настройки полей и связей, форматирование дат и сумм</td>
+</tr>
+<tr>
+<td><code>api.js</code></td>
+<td>HTTP-запросы с токеном и обработка ответов сервера</td>
 </tr>
 </tbody>
 </table>
-<h2 id="_2">Вход и профиль</h2>
+<p>После входа сотрудника клиент загружает приёмы и список врачей для фильтра. Остальные справочники загружаются при открытии раздела или карточки. Поиск и фильтрация работают в браузере, поэтому такой подход подходит для небольших учебных списков. Историю пациента клиент запрашивает отдельно, например <code>GET /api/appointments/?patient=1</code>.</p>
+<h2 id="_2">Как сохраняется приём</h2>
+<ol>
+<li>Врач заполняет карточку в <code>RecordDialog.vue</code>. Компонент <code>VisitServices.vue</code> показывает сумму по выбранным услугам и их количеству.</li>
+<li>При нажатии «Сохранить» модуль <code>useEditor.js</code> собирает поля черновика и строки услуг. Через <code>api.js</code> клиент отправляет <code>POST /api/appointments/</code> для нового приёма или <code>PATCH /api/appointments/1/</code> для изменения приёма с номером 1.</li>
+<li>На сервере <code>AppointmentViewSet</code> передаёт данные в <code>VisitSerializer</code>. Сервер проверяет их, рассчитывает итог и сохраняет запись через Django ORM в PostgreSQL.</li>
+<li>После успешного ответа карточка закрывается и клиент обновляет журнал. Если сервер вернул ошибку проверки, форма остаётся открытой с введёнными данными.</li>
+</ol>
+<h2 id="_3">Вход и профиль</h2>
 <p>Создайте аккаунт через «Зарегистрироваться» или введите логин и пароль. Клиент получает токен Djoser через /auth/token/login/ и хранит его в sessionStorage. Если роль ещё не выдана, доступен только профиль. Нажмите имя внизу меню для редактирования контактов и пароля. Кнопка выхода вызывает /auth/token/logout/.</p>
-<h2 id="_3">Работа с карточками</h2>
+<h2 id="_4">Работа с карточками</h2>
 <p>В каждом списке нажмите строку для просмотра и редактирования. Кнопка «Добавить» открывает пустую форму.</p>
 <table>
 <thead>
@@ -999,11 +1044,11 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_4">Приёмы и оплаты</h2>
+<h2 id="_5">Приёмы и оплаты</h2>
 <p><img alt="Журнал приёмов" src="../visits.png" /></p>
-<p>Отфильтруйте журнал по дате, врачу или оплате. Нажмите «Новый приём», выберите пациента, договор, кабинет и диагноз. Заполните состояние и рекомендации. Добавьте услуги и количество. Компонент VisitServices.vue показывает предварительную сумму. Сохраните приём через appointments/. Итог для оплаты рассчитывает сервер. Откройте сохранённую запись, сверьте итог, выберите способ и нажмите «Оплатить». Клиент отправит запрос в payments/. Оплаченную карточку можно просмотреть.</p>
-<h2 id="_5">Аналитика</h2>
-<p>Выберите одну из <a href="../../lr3/report/">шести выборок или отчёт</a>. Для первой выборки укажите врача, для графика выберите день недели. Для отчёта задайте обе даты и нажмите «Сформировать». Форму обслуживает src/Analytics.vue, данные возвращают маршруты /api/analytics/.</p>
+<p>Отфильтруйте журнал по дате, врачу или оплате. Нажмите «Новый приём», выберите пациента, договор, кабинет и диагноз. Заполните состояние и рекомендации. Добавьте услуги и количество. Сохраните приём. Откройте сохранённую запись, сверьте итог, выберите способ и нажмите «Оплатить». Клиент отправит запрос <code>POST /api/payments/</code>. После оплаты карточка доступна только для просмотра.</p>
+<h2 id="_6">Аналитика</h2>
+<p>Выберите одну из <a href="../../lr3/report/">шести выборок или отчёт</a>. Для первой выборки укажите врача, для графика выберите день недели. Для отчёта задайте обе даты и нажмите «Сформировать». Компонент <code>Analytics.vue</code> получает данные через <code>/api/analytics/</code>.</p>
 <p><img alt="Отчёт за период" src="../report.png" /></p>
 <p>В примере каждый врач провёл два приёма. Пациенты оплатили по одному приёму у каждого врача. Общая стоимость услуг составила 19 400 ₽, доход клиники составил 9 700 ₽.</p>
 
